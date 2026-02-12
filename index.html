@@ -3,52 +3,256 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My GitHub Website</title>
+    <title>Valentine</title>
     <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 2rem;
-            background-color: #f6f8fa;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            display: flex;
+            animation: scroll 30s linear infinite;
+        }
+
+        .background img {
+            min-width: 100%;
+            height: 100%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
         .container {
             background: white;
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 60px 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
         }
-        h1 { color: #24292f; border-bottom: 2px solid #eaecef; padding-bottom: 0.3em; }
-        .btn {
-            display: inline-block;
-            background: #2da44e;
-            color: white;
-            padding: 10px 20px;
-            text-decoration: none;
-            border-radius: 6px;
+
+        h1 {
+            font-size: 48px;
+            color: #ff6b9d;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .question {
+            font-size: 36px;
+            color: #333;
+            margin: 40px 0;
             font-weight: bold;
         }
-        .btn:hover { background: #2c974b; }
+
+        .hearts {
+            font-size: 60px;
+            margin: 30px 0;
+            letter-spacing: 15px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 50px;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .yes-btn {
+            background: #00d084;
+            color: white;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .yes-btn:hover {
+            background: #00ff9f;
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 212, 132, 0.4);
+        }
+
+        .yes-btn:active {
+            transform: scale(0.98);
+        }
+
+        .no-btn {
+            background: #ff4757;
+            color: white;
+            min-width: 120px;
+            padding: 15px 40px;
+            position: fixed;
+        }
+
+        .no-btn:hover {
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
+        }
+
+        .success-screen {
+            display: none;
+        }
+
+        .success-screen.show {
+            display: block;
+        }
+
+        .initial-screen {
+            display: block;
+        }
+
+        .initial-screen.hide {
+            display: none;
+        }
+
+        .success-message {
+            font-size: 56px;
+            color: #ff6b9d;
+            margin: 20px 0;
+            animation: bounce 0.6s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
     </style>
 </head>
 <body>
+    <div class="background" id="background"></div>
+
     <div class="container">
-        <h1>Welcome to My Website! 🚀</h1>
-        <p>This site is officially hosted on <strong>GitHub Pages</strong>.</p>
-        <p>I've successfully set up my repository and deployed my first piece of code to the web.</p>
-        
-        <hr>
-        
-        <h3>What's next?</h3>
-        <ul>
-            <li>Edit this file to add more content.</li>
-            <li>Add images to my repository and link them here.</li>
-            <li>Learn more about CSS to customize the design.</li>
-        </ul>
-        
-        <a href="https://github.com" class="btn">View My GitHub Profile</a>
+        <div class="initial-screen" id="initialScreen">
+            <div class="question">Will you be my Valentine, Niki?</div>
+            <div class="hearts">💜 💜 💜</div>
+            <div class="button-group">
+                <button class="yes-btn" onclick="handleYes()">YES</button>
+                <button class="no-btn" id="noBtn" onmouseenter="moveButton()" ontouchstart="moveButton()">NO</button>
+            </div>
+        </div>
+
+        <div class="success-screen" id="successScreen">
+            <div class="success-message">we know...</div>
+            <div class="hearts">💜</div>
+        </div>
     </div>
+
+    <script>
+        let noButtonClicks = 0;
+        
+        // Images array - you'll add your image URLs here
+        const backgroundImages = [];
+        
+        function loadBackgroundImages(imageUrls) {
+            const background = document.getElementById('background');
+            background.innerHTML = '';
+            
+            // Add images twice so it loops seamlessly
+            [...imageUrls, ...imageUrls].forEach(url => {
+                const img = document.createElement('img');
+                img.src = url;
+                background.appendChild(img);
+            });
+        }
+        
+        // Call this function with your image URLs
+        // Example: loadBackgroundImages(['url1', 'url2', 'url3'])
+
+        function handleYes() {
+            document.getElementById('initialScreen').classList.add('hide');
+            document.getElementById('successScreen').classList.add('show');
+            createConfetti();
+        }
+
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const maxX = window.innerWidth - noBtn.offsetWidth - 10;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 10;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            noButtonClicks++;
+            
+            // After clicking 5 times, make it even harder
+            if (noButtonClicks > 5) {
+                noBtn.style.transition = 'all 0.1s';
+            }
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.textContent = '💜';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-20px';
+                confetti.style.fontSize = (16 + Math.random() * 24) + 'px';
+                confetti.style.animation = `fall ${2 + Math.random() * 1}s linear forwards`;
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 3500);
+            }
+        }
+    </script>
 </body>
 </html>
